@@ -1,5 +1,5 @@
 # Map
-A momentum mod map is one of our core objects. It contains all information about a map, its tracks, creator and much more.
+Maps are one of the core objects in Momentum Mod. They contains all relevant information about a map like their tracks, creator(s), type, etc.
 Typescript Example
 ``` TS
 export interface MomentumMap {
