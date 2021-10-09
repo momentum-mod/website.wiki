@@ -1,3 +1,5 @@
+This is API Module Architecture is the thought baby of Hona. And is a WIP found on the rewrite branch.
+
 As a quick rundown of the four layers per module:
 - `.Api`: Just the ASP.NET Core stuff - controllers calling the Application layer through MediatR
 - `.Application`: MediatR commands/queries - logic goes here, DTO models go here - automap from domain models to DTOs in the MediatR request handlers
