@@ -1,6 +1,6 @@
 # Overview
 Momentum mod's API contains some of the core functionality to creating the games leader board and score tracking. It helps users have favorite maps and even stores/retrieves maps for users while in game. For this reason we have made the decision to move from a nodejs API to a C# Webapp API. This will give us more tools (like a typed language) but overall means we need to re-write the backend.
-You'll need to be able to generate secret keys both on your dev environment and from places like Steam and Discord for the build to function correctly. You'll also need to have the database already set up ([See here if you haven't already]()).
+You'll need to be able to generate secret keys both on your dev environment and from places like Steam and Discord for the build to function correctly. You'll also need to have the database already set up ([See here if you haven't already](Creating a PostgreSQL datatable)).
 # Pre-requisites  
 - C# IDE (If you're stuck use Visual Studio)
 - Docker
@@ -53,7 +53,7 @@ cat jwtRS256.key.pub
 Take the output of `cat jwtRS256.key`, make sure its all on a single line and put that as your JWT secret key. 
 
 ## Getting your PostgreSQL connection string
-[When we set up our PostgreSQL instance](), we should have created a user and password to access it. We can use that user/password to have our application access the database too. If you'd prefer you can also create a new user that only the application uses. Make sure it has access to the `momentum` data table.
+[When we set up our PostgreSQL instance](Creating a PostgreSQL datatable), we should have created a user and password to access it. We can use that user/password to have our application access the database too. If you'd prefer you can also create a new user that only the application uses. Make sure it has access to the `momentum` data table.
 ``` JSON
 {
  "ConnectionStrings": {
