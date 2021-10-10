@@ -1,7 +1,8 @@
 # [[Home]]
 # Getting started
-- Building the frontend
+- [[Building the frontend]]
 - [[Building the backend]]
+- [[Creating a MySQL datatable]] (Old)
 - [[Creating a PostgreSQL datatable]]
 
 # API
