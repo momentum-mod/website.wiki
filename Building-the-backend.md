@@ -1,6 +1,6 @@
 # Overview
 Momentum mod's API contains some of the core functionality to creating the games leader board and score tracking. It helps users have favorite maps and even stores/retrieves maps for users while in game. For this reason we have made the decision to move from a nodejs API to a C# Webapp API. This will give us more tools (like a typed language) but overall means we need to re-write the backend.
-You'll need to be able to generate secret keys both on your dev environment and from places like Steam and Discord for the build to function correctly. You'll also need to have the database already set up ([See here if you haven't already](Creating a PostgreSQL datatable)).
+You'll need to be able to generate secret keys both on your dev environment and from places like Steam and Discord for the build to function correctly. You'll also need to have the database already set up ([[Creating a PostgreSQL datatable | See here if you haven't already]]).
 # Pre-requisites  
 - C# IDE (If you're stuck use Visual Studio)
 - Docker
