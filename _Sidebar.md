@@ -1,4 +1,8 @@
 # [[Home]]
+# Getting started
+- Building the frontend
+- [[Building the backend]]
+
 # API
 - [[API Module Architecture]]
 
