@@ -2,6 +2,7 @@
 # Getting started
 - Building the frontend
 - [[Building the backend]]
+- [[Creating a PostgreSQL datatable]]
 
 # API
 - [[API Module Architecture]]
