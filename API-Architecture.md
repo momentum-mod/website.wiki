@@ -5,9 +5,9 @@ On to the nitty gritty. MMod's API primary functions to CRUD official maps (with
 Our backend tech stack is as follows:
 
 * [TypeScript](https://www.typescriptlang.org/docs/)
-* [NestJS](https://docs.nestjs.com/)
-* [Prisma](https://www.prisma.io/docs/)
-* [MySQL](https://dev.mysql.com/doc/)
+* [NestJS](https://docs.nestjs.com/) (plain node express)
+* [Prisma](https://www.prisma.io/docs/) (Sequilize)
+* [PostgreSQL](https://www.postgresql.org/docs/)([MySQL](https://dev.mysql.com/doc/))
 
 > Note: Our backend tech stack in the process of being upgraded, anything in brackets is legacy stuff and while maybe live, shouldn't have new developments done to it.
 
