@@ -7,6 +7,9 @@
 
 # API
 - [[API Architecture]]
+- [[Controller]]
+- [[Service]]
+- [[Dalc]]
 
 # Data Transfer Objects
 - Maps
