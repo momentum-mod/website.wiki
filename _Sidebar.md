@@ -6,7 +6,7 @@
 - [[Creating a PostgreSQL datatable]]
 
 # API
-- [[API Module Architecture]]
+- [[API Architecture]]
 
 # Data Transfer Objects
 - Maps
