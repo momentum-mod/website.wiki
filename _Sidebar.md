@@ -1,7 +1,7 @@
 # [[Home]]
 # Getting started
 - [[Building the frontend]]
-- [[Building the C# backend]]
+- [[Building the NestJS backend]]
 - [[Creating a MySQL datatable]] (Old)
 - [[Creating a PostgreSQL datatable]]
 
