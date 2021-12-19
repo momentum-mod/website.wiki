@@ -15,6 +15,6 @@ While our code architecture follows this structure:
 
 * [[Controller]] (Endpoints)
 * [[Service]] (Business layer)
-* [[DALC]] (Data layer)
+* [[Repositories]] (Data layer)
 
-All logic should be done in services, while Dalcs access our database and spit the _raw unformatted_ data back to the which ever service asked for it. And while the controller just acts as our endpoint, it should only call the services it needs to complete its function (pretty much all of the time, this should be a single service)
+All logic should be done in services, while repositories access our database and spit the _raw unformatted_ data back to the which ever service asked for it. And while the controller just acts as our endpoint, it should only call the services it needs to complete its function (pretty much all of the time, this should be a single service)
