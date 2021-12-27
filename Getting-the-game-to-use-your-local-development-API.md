@@ -1,0 +1,4 @@
+- mom_api_url_auth http://localhost:3002/
+- mom_api_url_base http://localhost:3002/
+- mom_auth_use_encrypted_tickets 0
+- mom_auth_reauthenticate
