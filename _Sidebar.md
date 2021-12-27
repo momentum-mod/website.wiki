@@ -4,6 +4,7 @@
 - [[Building the NestJS backend]]
 - [[Creating a MySQL datatable]] (Old)
 - [[Creating a PostgreSQL datatable]]
+- [[Getting the game to use your local development API]]
 
 # API
 - [[API Architecture]]
