@@ -7,7 +7,7 @@ All this can be done in game by opening the console using your "open console" ke
 - mom_auth_use_encrypted_tickets 0
 - mom_auth_reauthenticate
 
-Done! You should be ready to use your backend, if not then see us in the `#Website` channel in the discord and we'd be happy to help.
+Done! You should be ready to use your backend, if not then see us in the `#code` channel in the discord and we'd be happy to help.
 
 ## What do these commands do? 
 Great question editor of this wiki page! Lets break it down.
