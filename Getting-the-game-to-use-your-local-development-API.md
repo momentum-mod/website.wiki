@@ -4,7 +4,7 @@ All this can be done in game by opening the console using your "open console" ke
 
 - mom_api_url_auth http://localhost:3002/
 - mom_api_url_base http://localhost:3002/
-- mom_auth_use_encrypted_tickets 0
+- mom_auth_use_encrypted_auth_tickets 0
 - mom_auth_reauthenticate
 
 Done! You should be ready to use your backend, if not then see us in the `#code` channel in the discord and we'd be happy to help.
