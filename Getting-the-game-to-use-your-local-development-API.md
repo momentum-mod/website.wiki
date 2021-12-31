@@ -2,8 +2,8 @@ So, you have the database running, a backend all spun up, and the front end runn
 
 All this can be done in game by opening the console using your "open console" key. The default is ~ (tilde) key. Then run these commands in this order.
 
-- mom_api_url_auth http://localhost:3002/
-- mom_api_url_base http://localhost:3002/
+- mom_api_url_auth http://localhost:3002
+- mom_api_url_base http://localhost:3002
 - mom_auth_use_encrypted_auth_tickets 0
 - mom_auth_reauthenticate
 
