@@ -9,8 +9,11 @@ All this can be done in game by opening the console using your "open console" ke
 
 Done! You should be ready to use your backend, if not then see us in the `#code` channel in the discord and we'd be happy to help.
 
-## What do these commands do? 
+## What do these commands do? Are there any others I might need?
 Great question editor of this wiki page! Lets break it down.
+
+### `mom_api_log_requests` 
+When developing you'll probably want to see the API requests your game client is making. This command shows that.
 
 ### `mom_api_url_auth`
 This URL is the 'base' URL that the game will use when trying to get a valid JWT or use a refresh token to get a new JWT. If you are testing/developing with the authentication being done by a separate instance of the API then this URL may be different to the `mom_api_url_base`, however that's probably not the case.
