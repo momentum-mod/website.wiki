@@ -2,7 +2,7 @@ Ahhh the data access layer, where all the goodness gets saved for later use. The
 
 This layer's main separation is so that if we want to change where data is stored, doing so means only this layer should need to be changed. All the logic in the API services and controllers will be the same and wont need updating. 
 
-An important part of this separation is that DALC's only interact with the data source. Not other services, not other DALCs, just the data source. Let our services have all our fancy logic about which repository should be called and when. **The repositories just talk to the datasource.**
+An important part of this separation is that Repo only interact with the data source. Not other services, not other Repo, just the data source. Let our services have all our fancy logic about which repository should be called and when. **The repositories just talk to the datasource.**
 
 Under the covers these repositories are just NestJS services that we are giving a different name. Meaning anything you can do in with a service you can do here. But that doesn't mean you should.
 
