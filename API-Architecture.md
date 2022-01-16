@@ -17,4 +17,6 @@ While our code architecture follows this structure:
 * [[Service]] (Business layer)
 * [[Repository]] (Data layer)
 
-All logic should be done in services, while repositories access our database and spit the _raw unformatted_ data back to the which ever service asked for it. And while the controller just acts as our endpoint, it should only call the services it needs to complete its function (pretty much all of the time, this should be a single service)
+All logic should be done in services, while repositories access our database and spit the _raw unformatted_ data back to the which ever service asked for it. And while the controller just acts as our endpoint, it should only call the services it needs to complete its function (pretty much all of the time, this should be a single service).
+
+When calling endpoints, NestJS defaults to using `application/json` consumers, if you need to used a different consumer, check the middleware folders and create one if you need to.
