@@ -11,6 +11,11 @@ Our backend tech stack is as follows:
 
 > Note: Our backend tech stack in the process of being upgraded, anything in brackets is legacy stuff and while maybe live, shouldn't have new developments done to it.
 
+If you've never used NestJS or Prisma before but are experienced with programming JavaScript/TypeScript here are some quick intro videos to get you started (made by the brilliant Fireship.io).
+
+- [Prisma in 100 Seconds](https://www.youtube.com/watch?v=rLRIB6AF2Dg)
+- [NestJS in 100 Seconds](https://www.youtube.com/watch?v=0M8AYU_hPas)
+
 While our code architecture follows this structure:
 
 * [[Controller]] (Endpoints)
