@@ -1,5 +1,6 @@
 # [[Home]]
 # Getting started
+- [[Quick Start]]
 - [[Building the frontend]]
 - [[Building the NestJS backend]]
 - [[Creating a MySQL datatable]] (Old)
