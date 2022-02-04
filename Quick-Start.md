@@ -1,0 +1,5 @@
+# Quick and easy development
+We understand at Momentum Mod that code collaboration is done in spare time, and usually limited time. So to assist with this (and with deployment) we use docker for easy spin up of all you'd need to have a local instance of the website, backend and database all in one container. 
+
+# Using Docker
+Make sure you have docker compose installed (version 2+) and in your terminal use `docker compose build` then `docker compose up -d` to start the containers in detached mode. This frees up your terminal window and you can either use `docker` commands to interact with the container or the Docker Desktop application. This should be all you need to have a local version of everything up and running. We are working on making these containers watch for file changes and re-build ✨automagicaly✨ but if you ever are missing changes in the container then just run `docker compose down`, then `docker compose build` and finally `docker compose up -d`.
