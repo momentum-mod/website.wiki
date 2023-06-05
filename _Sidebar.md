@@ -1,6 +1,6 @@
 # [[Home]]
 # Getting started
-- [[Developer Setup]]
+- [[Setup]]
 
 # API
 - [[API Architecture]]
