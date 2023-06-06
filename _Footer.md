@@ -1,0 +1,1 @@
+Need help? Give us a shout on our [Discord](https://discord.gg/momentummod), we're always happy to help! Give yourself the "Website" role in Channels and Roles, and hop over to the [#website](https://discord.com/channels/235111289435717633/487354170546978816) channel.
