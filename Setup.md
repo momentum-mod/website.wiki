@@ -33,6 +33,7 @@ Additionally, as we will be using Nx for our command execution, it's easiest to 
 ```bash
 npm install -g nx
 ```
+Alternatively, you can skip the global install and just preface every `nx` command here with `npx`, e.g. `npx nx serve frontend`.
 
 ## Environment Variables
 
