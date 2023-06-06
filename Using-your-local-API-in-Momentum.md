@@ -1,16 +1,17 @@
-So, you have the database running, a backend all spun up, and the front end running on your machine. Now you're ready to get the game using your development backend so you can see the changes you have made in game. You've come to the right wiki page.
+# _**Warning: the NestJS rewrite is incompatible with the live game build. We will have a launch option for this in the near future, for now hold tight!**_
+
+So, you have the database running and a backend all spun up. Now you're able to point your game to the backend URL, and see any changes you have made in the game.
 
 All this can be done in game by opening the console using your "open console" key. The default is ~ (tilde) key. Then run these commands in this order.
 
-- mom_api_url_auth http://localhost:3002
-- mom_api_url_base http://localhost:3002
-- mom_auth_use_encrypted_app_tickets 0
-- mom_auth_reauthenticate
+- `mom_api_url_auth http://localhost:3000`
+- `mom_api_url_base http://localhost:3000`
+- `mom_auth_use_encrypted_app_tickets 0`
+- `mom_auth_reauthenticate`
 
-Done! You should be ready to use your backend, if not then see us in the `#code` channel in the discord and we'd be happy to help.
+Done! You should be ready to use your backend, if not then see us in the `#website` channel in the discord and we'll be happy to help.
 
 ## What do these commands do? Are there any others I might need?
-Great question editor of this wiki page! Lets break it down.
 
 ### `mom_api_log_requests` 
 When developing you'll probably want to see the API requests your game client is making. This command shows that.
