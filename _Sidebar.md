@@ -1,6 +1,6 @@
-# [[Home]]
-# Getting started
+# Guides
 - [[Setup]]
+- [[Testing]]
 
 # API
 - [[API Architecture]]
@@ -8,16 +8,5 @@
 - [[Service]]
 - [[Repository]]
 
-# Data Transfer Objects
-- Maps
-  - [[MomentumMap]]
-  - [[MomentumMapType]]
-  - [[MapCredit]]
-  - [[MapImage]]
-  - [[MapStats]]
-  - [[MapFavorite]]
-  - [[MapLibraryEntry]]
-  - [[MapTrack]]
-
 # Angular
-- [[State-Store Implementation]]
+- [[State-Store Implementation]] (WIP)
