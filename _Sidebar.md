@@ -1,12 +1,13 @@
 # Guides
 - [[Setup]]
 - [[Testing]]
+- [[Using-your-local-API-in-Momentum]]
 
-# API
+# API (outdated)
 - [[API Architecture]]
 - [[Controller]]
 - [[Service]]
 - [[Repository]]
 
-# Angular
-- [[State-Store Implementation]] (WIP)
+# Notes/Misc
+- [[State-Store-Implementation]]
