@@ -101,3 +101,29 @@ nx build frontend
 
 > `serve` runs in development by default, `build` in production. For more
 > control do e.g. `nx run frontend:build:dev`
+
+### Other Commands
+For running tests, see [Testing](https://github.com/momentum-mod/website/wiki/Testing).
+
+To auto-format the codebase run
+```bash
+nx format
+```
+Our CI enforces that the main branch always conforms to the Prettier config, so this should in effect format just your changes. Note that commit hooks will do this for you on commit anyway.
+
+To lint a single project use
+```bash
+nx lint <project>
+```
+However it's generally much easier to run
+```bash
+nx affected -t lint
+```
+to just lint projects that have been changed by your branch.
+
+Finally, some packages have custom targets, especially `db`:
+- `nx run db:generate`: Generates Prisma client from schema. This is run after `npm install` so you don't need to run unless you've changed the schema
+- `nx run db:push`: Pushes the `prisma.schema` schema to Postgres. Also runs `generate`!
+- `nx run db:seed`: Seeds the running database with mock data
+- `nx run db:studio`: Starts a minimal database viewer in your browser. This saves having to connect an external program. If you want to change DB, especially to make yourself an admin on the site, use this!
+Migrate commands will come in the near future.
