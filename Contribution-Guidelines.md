@@ -1,4 +1,4 @@
-Across Momentum Mod, we make a lot of effort to our both our codebases and Git histories clean - on a volunteer project with lots of sporadic contributions from developers with varying skill levels, it's easy for repos to get messy.
+Across Momentum Mod, we make a lot of effort to keep both our codebases and Git histories clean - on a volunteer project with lots of sporadic contributions from developers with varying skill levels, it's easy for repos to get messy.
 
 # Linting and Formatting
 Throughout this repo we use [ESLint](https://eslint.org/) for linting and [Prettier](https://prettier.io/) for formatting.
@@ -18,11 +18,10 @@ With Git we're passionate advocates of [rebasing](https://git-scm.com/docs/git-r
 - Split changes doing different things into separate commits - just standard Git stuff.
 - _Never_ make merge commits, _always rebase_. Sometimes you may have to manually resolve a merge conflict when rebasing, in those cases make sure to first identify any places that *can* be merged automatically and let your editor/Git client handle those, then for the actual nasty bit, write a non-conflicting version manually. It's usually pretty straightforward!
 - Don't make commits that make changes to things added in your branch. If you have some commit "Add X", and another called "Improve X", the second commit is pointless and makes review harder. Instead just `fixup` the second commit into the first.
-- Don't make extra commits addressing changes in code review. Like above, just do an interactive rebase and use `fixup`. Our goal here is to keep the main branch as clean as possible, and this commits are just irrelevant.
+- Don't make extra commits addressing changes in code review. Like above, just do an interactive rebase and use `fixup`. Our goal here is to keep the main branch as clean as possible, and these commits are just irrelevant.
 
 A GUI client can be really helpful. [Fork](https://git-fork.com/) is excellent for breaking up commits and interactive rebasing, and has an unlimited trial period with minimal badgering about payment. Though, it does not have a native Linux client. If a Linux client they recommend, feel free to add here.
 
 For a general guide on rebasing, especially interactive rebasing, see [here](https://medium.com/singlestone/a-git-workflow-using-rebase-1b1210de83e5). It might be a bit intimidating at first if you're new to Git, but once you've gotten the hang of it you'll have learnt arguably the most powerful single feature of Git.
 
-Finally, if you're having trouble with Git (or anything else for that matter), _please_ feel free to ask for a hand in Discord, don't spend hours agonizing over Git stuff on your own. This is something we're very used to teaching and we'll always happy to go through stuff step-by-step.
-
+Finally, if you're having trouble with Git (or anything else for that matter), _please_ feel free to ask for a hand in Discord, don't spend hours agonizing over Git stuff on your own. This is something we're very used to teaching and we're always happy to go through stuff step-by-step.
