@@ -1,8 +1,9 @@
 # Guides
 - [[Setup]]
 - [[Testing]]
-- [Editor Setup](Editor-Setup)
-- [Using your local API in Momentum](Using-your-local-API-in-Momentum)
+- [[Editor Setup]]
+- [[Contribution Guidelines]]
+- [[Using your local API in Momentum]]
 
 # API (outdated)
 - [[API Architecture]]
