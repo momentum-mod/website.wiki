@@ -11,7 +11,7 @@ For contributors, E2E testing the handling of all query parameters and other pot
 ## Unit Tests
 Unit tests live in `.spec.ts` files inside the `backend` project.
 
-As above, unit testing is currently lacking, but examples can be found in the [auth service] (TODO: Add link - it's not on main branch yet!). We take a very conventional approach here, the [Nest docs page](https://docs.nestjs.com/fundamentals/testing#unit-testing) should be a good reference.
+As above, unit testing is currently lacking, but examples can be found in the [auth service](https://github.com/momentum-mod/website/tree/main/apps/backend/src/app/modules/auth). We take a very conventional approach here, the [Nest docs page](https://docs.nestjs.com/fundamentals/testing#unit-testing) should be a good reference.
 
 We include the [@golevelup/ts-jest](https://github.com/golevelup/nestjs/blob/master/packages/testing/README.md) package which makes mocking extremely convenient.
 
