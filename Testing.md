@@ -30,6 +30,8 @@ To run E2E tests, run
 nx e2e backend-e2e
 ```
 
+> E2E tests can be run with the `TEST_LOG_DEBUG=true` to make the exception filter emit more detailed logs, including the error messages for any 4XX/5XX responses. This can be helpful for finding bugs without debugging, but spams stdout. Best to use for individual tests!
+
 They heavily use the `backend-test-utils` library, which contains the following tools
 
 #### request.util
