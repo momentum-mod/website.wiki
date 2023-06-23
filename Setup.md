@@ -39,7 +39,7 @@ Alternatively, you can skip the global install and just preface every `nx` comma
 
 In the website directory copy the env.TEMPLATE to the same directory, rename it .env, and then add your configuration.
 
-Only `STEAM_WEB_API_KEY` needs to be updated for basic development.
+Only `STEAM_WEB_API_KEY` needs to be updated for basic development. This is an API key granted by Steam at [[https://steamcommunity.com/dev/apikey]], just sign register with `localhost` as the domain.
 
 > Docker will expose the ports of several containers, if using the default passwords in the env.TEMPLATE file, you should not be forwarding them to the Internet.
 
