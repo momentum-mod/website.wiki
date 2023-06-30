@@ -6,7 +6,7 @@ Testing can of course be tedious, and we appreciate that for those who've just s
 
 # Backend
 
-For contributors, E2E testing the handling of all query parameters and other potential inputs is a must, as well as any complex service logic (ideally unit tests, though you can follow our current misguided approach of using E2E if you really want).
+For contributors, E2E testing the handling of all query parameters and other potential inputs is a must. If service logic is complicated, writing unit tests is also much appreciated (we don't both unit testing things like controllers).
 
 ## Unit Tests
 Unit tests live in `.spec.ts` files inside the `backend` project.
@@ -90,7 +90,7 @@ Now, `req.patch` is doing a lot of heavy lifting for us - this is one of the uti
 - `token: token` (just `token` is actually equivalent here but let's not get too nerdy): `req.patch` will attach this to the request `Authorization` head for us
 - `status: 204` this is a little different from the rest: this is a test condition. It's saying the response *should* have status code `204`, and to fail if it's anything else
 
-Okay, if runtime execution reaches this point, our request was successful, since it must have responded with `204`. Now we check that the database was actually updated with the new user. _yuou could be pedantic here and say that an E2E test should just be testing each "end" and not care about the contents of the database. maybe we should test the database with a separate HTTP query? to this I say: go away this is useful leave me alone)_ `prisma` is just an instance of the [Prisma](https://www.prisma.io/) client (but running outside of the backend instance) we can use to do easy DB checks for us. So we use a simple Prisma query to grab the updated user, using the `user`'s id which obviously we know.
+Okay, if runtime execution reaches this point, our request was successful, since it must have responded with `204`. Now we check that the database was actually updated with the new user. _(You could be pedantic here and say that an E2E test should just be testing input and output on each "end" and not care about the contents of the database. Maybe we should test the database with a separate HTTP query? To this I say: go away this is useful leave me alone)_ `prisma` is just an instance of the [Prisma](https://www.prisma.io/) client (but running outside of the backend instance) we can use to do easy DB checks for us. So we use a simple Prisma query to grab the updated user, using the `user`'s id which obviously we know.
 
 Finally, have dug out the user, we check that the alias was indeed updated using Jest's `expect` and `toBe` matcher.
 
