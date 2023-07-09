@@ -105,7 +105,7 @@ nx build frontend
 ### Other Commands
 For running tests, see [Testing](https://github.com/momentum-mod/website/wiki/Testing).
 
-To auto-format the codebase run
+To auto-format your changed code, run
 ```bash
 nx format
 ```
@@ -125,5 +125,6 @@ Finally, some packages have custom targets, especially `db`:
 - `nx run db:generate`: Generates Prisma client from schema. This is run after `npm install` so you don't need to run unless you've changed the schema
 - `nx run db:push`: Pushes the `prisma.schema` schema to Postgres. Also runs `generate`!
 - `nx run db:seed`: Seeds the running database with mock data
-- `nx run db:studio`: Starts a minimal database viewer in your browser. This saves having to connect an external program. If you want to change DB, especially to make yourself an admin on the site, use this!
+- `nx run db:studio`: Starts a minimal database viewer in your browser. This saves having to connect an external program.
+- `nx run db:makemeadmin`: Makes any user with a real Steam account an admin. You must login to the site at least once to generate a User entry for this to work.
 Migrate commands will come in the near future.
