@@ -13,7 +13,7 @@ Unit tests live in `.spec.ts` files inside the `backend` project.
 
 As above, unit testing is currently lacking, but examples can be found in the [auth service](https://github.com/momentum-mod/website/tree/main/apps/backend/src/app/modules/auth). We take a very conventional approach here, the [Nest docs page](https://docs.nestjs.com/fundamentals/testing#unit-testing) should be a good reference.
 
-We include the [@golevelup/ts-jest](https://github.com/golevelup/nestjs/blob/master/packages/testing/README.md) package which makes mocking extremely convenient.
+We include the [jest-mock-extended](https://github.com/marchaos/jest-mock-extended) package which can be used to make type-safe mocks of any service. [Here's a good example!](https://github.com/momentum-mod/website/blob/ed9d1cf89bb14976c8d5e9d39b9969268b82ef6d/apps/backend/src/app/modules/auth/jwt/jwt-auth.service.spec.ts#L50-L108)
 
 To run unit tests, run 
 ```bash
