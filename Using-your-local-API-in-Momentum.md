@@ -1,29 +1,55 @@
-# _**Warning: the NestJS rewrite is incompatible with the live game build. We will have a launch option for this in the near future, for now hold tight!**_
+> As game code (including all interfacing with the backend) is closed-source, this guide is mainly applicable to licensed developers._
 
-So, you have the database running and a backend all spun up. Now you're able to point your game to the backend URL, and see any changes you have made in the game.
+> **As of writing, the `main` branch is only compatible with an internal game branch (soon to be merged into feat/mom-0.10). If you're a licensee, use that branch. If you're not, ignore this guide!**
 
-All this can be done in game by opening the console using your "open console" key. The default is ~ (tilde) key. Then run these commands in this order.
+With a database and backend spun up, optionally seeded with mock data (see [Setup](https://github.com/momentum-mod/website/wiki/Setup)), you're able to point your game to the backend URL and see the backend interfacing with the game.
 
-- `mom_api_url_auth http://localhost:3000`
-- `mom_api_url_base http://localhost:3000`
-- `mom_auth_use_encrypted_app_tickets 0`
-- `mom_auth_reauthenticate`
+First, launch your game with `+noencryptedtickets`.
 
-Done! You should be ready to use your backend, if not then see us in the `#website` channel in the discord and we'll be happy to help.
+> Due to the order of Momentum's initialization, the `mom_auth_use_encrypted_app_tickets` has been deprecated and replaced with the `-noencryptedtickets` launch parameter.
 
-## What do these commands do? Are there any others I might need?
+Then in console, 
+```
+mom_api_url_auth http://localhost:3000
+mom_api_url_base http://localhost:3000
+mom_auth_reauthenticate
+```
 
-### `mom_api_log_requests` 
+`mom_api_log_requests 1` and `mom_api_log_requests_sensitive 1` are also useful for debugging.
+
+If you're frequently switching between the development backend and our live instance, it's helpful to have two config files: 
+##### api_localhost.cfg
+```
+mom_api_url_auth "http://localhost:3000"
+mom_api_url_base "http://localhost:3000"
+mom_api_log_requests 1
+mom_api_log_requests_sensitive 1
+```
+##### api_default.cfg
+```
+mom_api_url_auth "https://auth.momentum-mod.org"
+mom_api_url_base "https://api.momentum-mod.org"
+mom_api_log_requests 0
+mom_api_log_requests_sensitive 0
+```
+
+You could also use multiple launch scripts, one with `-noencryptedtickets +exec api_localhost.cfg`, another with `+exec api_default.cfg`.
+
+### What do these commands do? Are there any others I might need?
+
+##### `mom_api_log_requests` 
 When developing you'll probably want to see the API requests your game client is making. This command shows that.
 
-### `mom_api_url_auth`
+##### `mom_api_url_auth`
 This URL is the 'base' URL that the game will use when trying to get a valid JWT or use a refresh token to get a new JWT. If you are testing/developing with the authentication being done by a separate instance of the API then this URL may be different to the `mom_api_url_base`, however that's probably not the case.
 
-### `mom_api_url_base`
-This URL is what the game uses for all other API calls. Simply it will use what ever is typed here and append the endpoint it's looking for at on the end. (E.G. `mom_api_url_base` + "/api/submitrun/1337") 
+##### `mom_api_url_base`
+This URL is what the game uses for all other API calls. Simply it will use what ever is typed here and append the endpoint it's looking for at on the end. (e.g. `mom_api_url_base` + "/api/v1/maps") 
 
-### `mom_auth_use_encrypted_tickets`
-This command is a little complicated, but in practise it means the game will use the correct auth endpoint. For the long story, it uses the old web-based authentication that uses a generated secret on Steam's end, and the site requests to Steam to validate the user ticket. Where the argument flipped to 1 will use a shared secret cutting down our API requests for live environments) 
+##### `+noencryptedtickets`
+By default, the type of  auth token requested from Steam to send to our backend uses a specific encryption that the backend can verify locally using a secret provided by Steam. That secret is only available to specific Momentum developers (simply put: just Gocnak!) and only ever used in production.
 
-### `mom_auth_reauthenticate`
-This command is useful outside of dev too as it reauthenticates with the backend with any changes to those vars or if it failed the first time (site was down or w/e). So we run it in this case because we made changes to the games vars.
+Without that secret, the backend must send a request to Steam to verify the ticket sent from the user.
+
+##### `mom_auth_reauthenticate`
+Sends a new authentication request to the backend and reruns most requests made on game startup on response.
