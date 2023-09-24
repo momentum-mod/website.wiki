@@ -1,4 +1,4 @@
-> As game code (including all interfacing with the backend) is closed-source, this guide is mainly applicable to licensed developers._
+> As game code (including all interfacing with the backend) is closed-source, this guide is mainly applicable to licensed developers.
 
 > **As of writing, the `main` branch is only compatible with an internal game branch (soon to be merged into feat/mom-0.10). If you're a licensee, use that branch. If you're not, ignore this guide!**
 
