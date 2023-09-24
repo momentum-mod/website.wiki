@@ -6,6 +6,14 @@ You will of course need [Git](https://git-scm.com/downloads) installed, along wi
 
 > Please note, some scripts may require Unix-like coreutils such as rm, ls, cd etc. [We do not use rimraf](https://www.ashleysheridan.co.uk/blog/Why+You+Should+Not+Use+Rimraf). If on Windows, the easiest thing to do is install Git Bash along with [Git for Windows](https://gitforwindows.org/).
 
+## Environment Variables
+
+In the website directory copy the `env.TEMPLATE` to the same directory, rename it `.env`, and then add your configuration.
+
+Only `STEAM_WEB_API_KEY` needs to be updated for basic development. This is an API key granted by Steam at [[https://steamcommunity.com/dev/apikey]], just sign register with `localhost` as the domain.
+
+> Docker will expose the ports of several containers, if using the default passwords in the env.TEMPLATE file, you should not be forwarding them to the Internet.
+
 ## Docker
 
 We use Docker to handle major services required by the backend. Currently, these are
@@ -34,14 +42,6 @@ Additionally, as we will be using Nx for our command execution, it's easiest to 
 npm install -g nx
 ```
 Alternatively, you can skip the global install and just preface every `nx` command here with `npx`, e.g. `npx nx serve frontend`.
-
-## Environment Variables
-
-In the website directory copy the env.TEMPLATE to the same directory, rename it .env, and then add your configuration.
-
-Only `STEAM_WEB_API_KEY` needs to be updated for basic development. This is an API key granted by Steam at [[https://steamcommunity.com/dev/apikey]], just sign register with `localhost` as the domain.
-
-> Docker will expose the ports of several containers, if using the default passwords in the env.TEMPLATE file, you should not be forwarding them to the Internet.
 
 ## Running Applications
 
