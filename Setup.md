@@ -79,7 +79,7 @@ The majority of the API is locked behind auth, so to query endpoints through Swa
 
 Unfortunately this process is a little complicated: our OpenID strategy means we cannot send the token back in a body, and for security reasons we don't include it in the redirect URL, so we send it as a cookie.
 
-So, navigate to `http://localhost:3000/auth/steam` and login via Steam. This will set an accessToken cookie for the `localhost` domain in your browser. You can access it through browser tools (in Chrome dev tools, you find this in _Application > Storage > Cookies), or alternative use [this Tampermonkey script](https://gist.github.com/tsa96/d02086c2792041d2ce6b4868ed873203).
+So, navigate to `http://localhost:3000/auth/web` and login via Steam. This will set an accessToken cookie for the `localhost` domain in your browser. You can access it through browser tools (in Chrome dev tools, you find this in _Application > Storage > Cookies), or alternative use [this Tampermonkey script](https://gist.github.com/tsa96/d02086c2792041d2ce6b4868ed873203).
 
 Insert that in the "Authorize" dialogue in Swagger, or as the bearer token in your HTTP client. Requests to the API should now work (as in, not `401`), with anything specific to your user (e.g. /user/* endpoints) using your actual Steam info!
 
