@@ -6,6 +6,20 @@ You will of course need [Git](https://git-scm.com/downloads) installed, along wi
 
 > Please note, some scripts may require Unix-like coreutils such as rm, ls, cd etc. [We do not use rimraf](https://www.ashleysheridan.co.uk/blog/Why+You+Should+Not+Use+Rimraf). If on Windows, the easiest thing to do is install Git Bash along with [Git for Windows](https://gitforwindows.org/).
 
+## Cloning
+First clone this repo with
+```bash
+git clone https://github.com/momentum-mod/website.git --recurse-submodules
+```
+
+`--recurse-submodules` is crucial, we submodule in a small shared [styling](https://github.com/momentum-mod/styling) repo that must be cloned for the frontend to build. If you need to pull in any submodule changes (fairly rare), run
+
+```bash
+git submodule update --init --recursive
+```
+
+_(You may also want to set up a custom `git upsub` alias for this with `git config --global alias.upsub "submodule update --init --recursive"`)_
+
 ## Environment Variables
 
 In the website directory copy the `env.TEMPLATE` to the same directory, rename it `.env`, and then add your configuration.
