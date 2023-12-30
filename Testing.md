@@ -1,12 +1,12 @@
-We use [Jest](https://jestjs.io/) as our primary testing framework, for unit testing throughout the repo, and backend E2E testing (with the help of [light-my-request](https://github.com/fastify/light-my-request)). For frontend component and E2E testing we use [Cypress](https://www.cypress.io/). 
+We use [Jest](https://jestjs.io/) as our primary testing framework, for unit testing throughout the repo, and backend end-to-end testing (with the help of [light-my-request](https://github.com/fastify/light-my-request)). For frontend component and E2E testing we use [Cypress](https://www.cypress.io/). 
 
-Due to the volunteer nature of this project our test coverage isn't as high as we'd like. Currently, we have good E2E testing on the backend, along with some convenient utilities for writing E2E tests concisely and validating outgoing DTOs. In some places, we have E2E tests where they could be written more simply as unit tests - for future development we should focus more on unit testing specific service logic.
+Due to the volunteer nature of this project our test coverage isn't as high as we'd like. We have good E2E testing on the backend, along with some convenient utilities for writing E2E tests concisely and validating outgoing DTOs. We don't aim for wide unit test coverage, but heavily test authentication and various systems that wouldn't lend well to E2E testing.
 
-Testing can of course be tedious, and we appreciate that for those who've just spent considerable time learning the main parts of the stack to work on a first contribution, having to then write tests can feel like a demoralizing additional hurdle. That being said, if you're experienced with writing tests for other languages/frameworks already, this is easy to pick up. If you're not, being able to write good tests is a vital part of a programmer's repertoire; tests are a completely fundamental part of good web systems. Try to keep tests in mind as you write your code (or, write the tests first!) and you'll often find it to keep the purpose of your code in mind, as well as possible edge cases it should handle.
+Testing can of course be tedious. We appreciate that for those who've just spent considerable time learning the whole stack and working on a first contribution, having to then write tests can feel like a demoralizing additional hurdle. That being said, if you're experienced with writing tests for other languages/frameworks already, this is easy to pick up. If you're not, being able to write good tests is a vital part of a programmer's repertoire; tests are a completely fundamental part of good web systems. Try to keep tests in mind as you code (or, write the tests first!) and you'll often find yourself writing better code in general, with greater consideration for potential bugs and difficult edge cases. 
 
 # Backend
 
-For contributors, E2E testing the handling of all query parameters and other potential inputs is a must. If service logic is complicated, writing unit tests is also much appreciated (we don't both unit testing things like controllers).
+For contributors, E2E testing the handling of all query parameters and other potential inputs is a hard requirement. If service logic is too complicated to test sufficiently with E2E, unit tests are also expected. We don't bother unit testing trivial methods like NestJS controllers.
 
 ## Unit Tests
 Unit tests live in `.spec.ts` files inside the `backend` project.
@@ -95,11 +95,9 @@ Okay, if runtime execution reaches this point, our request was successful, since
 Finally, have dug out the user, we check that the alias was indeed updated using Jest's `expect` and `toBe` matcher.
 
 # Frontend
-On the frontend (which hasn't been subject to a rewrite), tests are currently quite lacking.
+Due to time constraints and developer availability, we don't currently require testing for frontend work, besides critical errors like authentication. That being said, contributors are very welcome to write tests, which will always get run in CI, by with Jest and Cypress.
 
-The data layer and some components have unit tests, but we have no significant component or E2E testing (the Cypress setup is essentially stubbed).
-
-Tests are not a hard requirement for contributors, though we hope to do far more in the future. Cypress was only just added, which should make E2E testing a lot easier (it's not like a dreary backend E2E where it's just looking at JSON, it puppets a browser instance and everything, it's really fun!)
+Whilst we barely use Cypress at the moment, it's an extremely powerful tool, and seems a lot more fun that backend stuff - it puppets a browser instance and everything, try it out!
 
 ## Unit Tests
 To run unit tests, run 
