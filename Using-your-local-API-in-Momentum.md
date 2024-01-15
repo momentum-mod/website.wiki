@@ -4,7 +4,7 @@
 
 With a database and backend spun up, optionally seeded with mock data (see [Setup](https://github.com/momentum-mod/website/wiki/Setup)), you're able to point your game to the backend URL and see the backend interfacing with the game.
 
-First, launch your game with `+noencryptedtickets`.
+First, launch your game with `-noencryptedtickets`.
 
 > Due to the order of Momentum's initialization, the `mom_auth_use_encrypted_app_tickets` has been deprecated and replaced with the `-noencryptedtickets` launch parameter.
 
