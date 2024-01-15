@@ -46,7 +46,7 @@ This URL is the 'base' URL that the game will use when trying to get a valid JWT
 ##### `mom_api_url_base`
 This URL is what the game uses for all other API calls. Simply it will use what ever is typed here and append the endpoint it's looking for at on the end. (e.g. `mom_api_url_base` + "/api/v1/maps") 
 
-##### `+noencryptedtickets`
+##### `-noencryptedtickets`
 By default, the type of  auth token requested from Steam to send to our backend uses a specific encryption that the backend can verify locally using a secret provided by Steam. That secret is only available to specific Momentum developers (simply put: just Gocnak!) and only ever used in production.
 
 Without that secret, the backend must send a request to Steam to verify the ticket sent from the user.
