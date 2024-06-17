@@ -105,10 +105,14 @@ To run unit tests, run
 nx test frontend
 ```
 
-## E2E Tests
-For these we use [Cypress](https://cypress.io/), an exceptionally powerful tool for interaction pages and components in an actual web browser.
-To run E2E tests, run 
+## ~~E2E Tests~~
+___Cypress is disabled in CI for now until we actually start doing some frontend E2E testing (maybe never)___
+
+~~For these we use [Cypress](https://cypress.io/), an exceptionally powerful tool for interaction pages and components in an actual web browser.~~
+
+~~To run E2E tests, run~~ 
 ```bash
 nx e2e frontend-e2e
 ```
-If you want to really have some fun, run in watch mode to bring up Cypress's interactive UI. This will let you see tests being run and elements of the page being interacted with in the browser window Cypress is puppeting.
+~~If you want to really have some fun, run in watch mode to bring up Cypress's interactive UI. This will let you see tests being run and elements of the page being interacted with in the browser window Cypress is puppeting.~~
+
