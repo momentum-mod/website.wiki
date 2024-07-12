@@ -10,8 +10,8 @@ First, launch your game with `-noencryptedtickets`.
 
 Then in console, 
 ```
-mom_api_url_auth http://localhost:3000
 mom_api_url_base http://localhost:3000
+mom_api_url_auth http://localhost:3000/auth
 mom_auth_reauthenticate
 ```
 
@@ -20,8 +20,8 @@ mom_auth_reauthenticate
 If you're frequently switching between the development backend and our live instance, it's helpful to have two config files: 
 ##### api_localhost.cfg
 ```
-mom_api_url_auth "http://localhost:3000"
 mom_api_url_base "http://localhost:3000"
+mom_api_url_base "http://localhost:3000/auth"
 mom_api_log_requests 1
 mom_api_log_requests_sensitive 1
 ```
