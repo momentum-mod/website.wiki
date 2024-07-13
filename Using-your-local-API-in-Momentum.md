@@ -21,7 +21,7 @@ If you're frequently switching between the development backend and our live inst
 ##### api_localhost.cfg
 ```
 mom_api_url_base "http://localhost:3000"
-mom_api_url_base "http://localhost:3000/auth"
+mom_api_url_auth "http://localhost:3000/auth"
 mom_api_log_requests 1
 mom_api_log_requests_sensitive 1
 ```
