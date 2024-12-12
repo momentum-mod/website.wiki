@@ -1,8 +1,9 @@
 Whilst this repo contains some quite daunting moving parts, our Docker setup and build tooling should make setup relatively straightforward. The two things you'll need to install are
+- NodeJS
+  - Installing via [Volta](https://docs.volta.sh/guide/getting-started) is recommended
 - [Docker Compose V3.8+](https://docs.docker.com/compose/install/)
-- [NodeJS (stable/LTS)](https://nodejs.org/en/download/)
 
-You will of course need [Git](https://git-scm.com/downloads) installed, along with a terminal that you're comfortable using.
+You also need [Git](https://git-scm.com/downloads), along with a terminal that you're comfortable using.
 
 > Please note, some scripts may require Unix-like coreutils such as rm, ls, cd etc. [We do not use rimraf](https://www.ashleysheridan.co.uk/blog/Why+You+Should+Not+Use+Rimraf). If on Windows, the easiest thing to do is install Git Bash along with [Git for Windows](https://gitforwindows.org/).
 
