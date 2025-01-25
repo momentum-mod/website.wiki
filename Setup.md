@@ -136,10 +136,10 @@ nx affected -t lint
 ```
 to just lint projects that have been changed by your branch.
 
-Finally, some packages have custom targets, especially `db`:
+Finally, some packages have custom targets, especially `db` and `scripts`:
 - `nx run db:generate`: Generates Prisma client from schema. This is run after `npm install` so you don't need to run unless you've changed the schema
 - `nx run db:push`: Pushes the `prisma.schema` schema to Postgres. Also runs `generate`!
 - `nx run db:seed`: Seeds the running database with mock data
 - `nx run db:studio`: Starts a minimal database viewer in your browser. This saves having to connect an external program.
-- `nx run db:makemeadmin`: Makes any user with a real Steam account an admin. You must login to the site at least once to generate a User entry for this to work.
+- `nx run scripts:makemeadmin`: Makes any user with a real Steam account an admin. You must login to the site at least once to generate a User entry for this to work.
 Migrate commands will come in the near future.
