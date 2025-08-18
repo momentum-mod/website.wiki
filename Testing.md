@@ -1,4 +1,4 @@
-We use [Jest](https://jestjs.io/) as our primary testing framework, for unit testing throughout the repo, and backend end-to-end testing (with the help of [light-my-request](https://github.com/fastify/light-my-request)). For frontend component and E2E testing we use [Cypress](https://www.cypress.io/). 
+We use [Jest](https://jestjs.io/) as our primary testing framework, for unit testing throughout the repo, and backend end-to-end testing (with the help of [light-my-request](https://github.com/fastify/light-my-request)).
 
 Due to the volunteer nature of this project our test coverage isn't as high as we'd like. We have good E2E testing on the backend, along with some convenient utilities for writing E2E tests concisely and validating outgoing DTOs. We don't aim for wide unit test coverage, but heavily test authentication and various systems that wouldn't lend well to E2E testing.
 
@@ -30,9 +30,11 @@ To run E2E tests, run
 nx e2e backend-e2e
 ```
 
-> E2E tests can be run with the `TEST_LOG_DEBUG=true` to make the exception filter emit more detailed logs, including the error messages for any 4XX/5XX responses. This can be helpful for finding bugs without debugging, but spams stdout. Best to use for individual tests!
+> Tip: E2E tests can be run with the `TEST_LOG_DEBUG=true` to make the exception filter emit more detailed logs, including the error messages for any 4XX/5XX responses. This can be helpful for finding bugs without debugging, but spams stdout. Best to use for individual tests!
 
-They heavily use the `backend-test-utils` library, which contains the following tools
+> Tip: keep in mind that the E2E tests use the same database instance as you do, so you'll need to `nx seed db` again after the tests have finished if you want frontend mock data.
+
+These tests heavily use the `backend-test-utils` library, which contains the following tools
 
 #### request.util
 Provides a wrapper around Fastify's `light-my-request` tool. This is designed to vastly improve the amount of boilerplate in our old tests, and allow constructing queries, passing access tokens, etc. easily.
@@ -95,9 +97,9 @@ Okay, if runtime execution reaches this point, our request was successful, since
 Finally, have dug out the user, we check that the alias was indeed updated using Jest's `expect` and `toBe` matcher.
 
 # Frontend
-Due to time constraints and developer availability, we don't currently require testing for frontend work, besides critical errors like authentication. That being said, contributors are very welcome to write tests, which will always get run in CI, by with Jest and Cypress.
+Due to time constraints and developer availability, we don't currently require testing for frontend work, besides critical errors like authentication. That being said, contributors are very welcome to write unit tests, which will always get run in CI with Jest.
 
-Whilst we barely use Cypress at the moment, it's an extremely powerful tool, and seems a lot more fun that backend stuff - it puppets a browser instance and everything, try it out!
+Whilst we don't have frontend E2E tests at the moment, we may eventually start to, and those would likely use [Cypress](https://cypress.io/).
 
 ## Unit Tests
 To run unit tests, run 
