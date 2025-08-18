@@ -73,6 +73,7 @@ Additionally, if you want to populate the database with mock data (good if you'r
 ```bash
 nx run db:seed
 ```
+Tip: you can clear any previous data in one go with `nx run db:seed --reset`, and show other available flags with `nx run db:seed -h`.
 
 ### Backend
 
@@ -94,7 +95,7 @@ The majority of the API is locked behind auth, so to query endpoints through Swa
 
 Unfortunately this process is a little complicated: our OpenID strategy means we cannot send the token back in a body, and for security reasons we don't include it in the redirect URL, so we send it as a cookie.
 
-So, navigate to `http://localhost:3000/auth/web` and login via Steam. This will set an accessToken cookie for the `localhost` domain in your browser. You can access it through browser tools (in Chrome dev tools, you find this in _Application > Storage > Cookies), or alternative use [this Tampermonkey script](https://gist.github.com/tsa96/d02086c2792041d2ce6b4868ed873203).
+So, navigate to `http://localhost:3000/auth/web` and login via Steam. This will set an accessToken cookie for the `localhost` domain in your browser. You can access it through browser tools. In Chrome dev tools, you find this in **Application** > **Storage** > **Cookies**, OR **Application** > **Storage** > **Local storage** (you need to click the expand arrow in the menu to show it).
 
 Insert that in the "Authorize" dialogue in Swagger, or as the bearer token in your HTTP client. Requests to the API should now work (as in, not `401`), with anything specific to your user (e.g. /user/* endpoints) using your actual Steam info!
 
@@ -138,8 +139,10 @@ to just lint projects that have been changed by your branch.
 
 Finally, some packages have custom targets, especially `db` and `scripts`:
 - `nx run db:generate`: Generates Prisma client from schema. This is run after `npm install` so you don't need to run unless you've changed the schema
-- `nx run db:push`: Pushes the `prisma.schema` schema to Postgres. Also runs `generate`!
+- `nx run db:push`: Pushes the `prisma.schema` schema to Postgres. Also runs `generate`! (You need to run this after having switched git branches, if they have varying schemas.)
 - `nx run db:seed`: Seeds the running database with mock data
 - `nx run db:studio`: Starts a minimal database viewer in your browser. This saves having to connect an external program.
 - `nx run scripts:makemeadmin`: Makes any user with a real Steam account an admin. You must login to the site at least once to generate a User entry for this to work.
-Migrate commands will come in the near future.
+
+Nx has poor support for database migrations, so we use our own script for this.
+If you make any changes to the database schema (`schema.prisma`) you need to run `./create-migration.sh <name>` in the root directory (where `<name>` is whatever you decide to call that migration).
