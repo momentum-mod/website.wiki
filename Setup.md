@@ -62,8 +62,12 @@ Alternatively, you can skip the global install and just preface every `nx` comma
 
 ### Database
 
-We should have a running Postgres database and Prisma installed, so lets push our schema to the database, using
+We should have a running Postgres database and Prisma installed, finally we generate the necessary TypeScript source files with
+```bash
+nx run db:generate
+```
 
+then push to Postgres with
 ```bash
 nx run db:push
 ```
