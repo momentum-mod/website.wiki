@@ -33,7 +33,7 @@ Only `STEAM_WEB_API_KEY` needs to be updated for basic development. This is an A
 
 We use Docker to handle major services required by the backend. Currently, these are
 - [PostgreSQL](https://www.postgresql.org/) - a relation database
-- [MinIO](https://min.io/) - an S3-compatible object (file) store
+- [RustFS](https://github.com/rustfs/rustfs) - an S3-compatible object (file) store
 
 Our Docker Compose setup is configured to handle these for easy development. Simply run:
 ```bash
@@ -69,7 +69,7 @@ nx run db:generate
 
 then push to Postgres with
 ```bash
-nx run db:push
+nx run db:deploy
 ```
 
 Additionally, if you want to populate the database with mock data (good if you're doing frontend work), run
