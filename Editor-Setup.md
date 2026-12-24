@@ -8,77 +8,76 @@ Whilst there's an [official Nx plugin](https://plugins.jetbrains.com/plugin/1510
 One area that the Nx plugin works really well is in the "Run Anything" dialogue, where it gives detailed suggestions for Nx commands, in particular generators. So I find the plugin worth having for that reason.
 
 ## Debugging
-As above, I just run stuff via CLI, then attach a debugger separately. Debugging Nest and Angular are both very easy:
-![WS_Debug_Front](https://github.com/momentum-mod/website/assets/35813309/7889089b-a684-4882-9abd-d24d44fd21a0)
-![WS_Debug_Back](https://github.com/momentum-mod/website/assets/35813309/dbd805be-ff26-4aef-abd2-9f7198c49c62)
+As above, I just run stuff via CLI, then attach a debugger separately. Debugging Nest and Angular are both very easy. Go to Run > Edit Configurations and add one configuration for each.
 
+### Frontend
+Add a JavaScript Debug configuration with:
+
+- **URL:** `http://localhost:4200`
+- **Browser:** Chrome
+
+Start the frontend with `npx nx run frontend:serve`, then debug this configuration. It opens a browser window with the debugger attached.
+
+### Backend
+Add an Attach to Node.js/Chrome configuration with:
+
+- **Host:** `localhost`
+- **Port:** `9229`
+- **Attach to:** Chrome or Node.js > 6.3 started with --inspect
+- **Reconnect automatically:** optional, but saves you reattaching whenever the backend restarts
+
+Start the backend with `npx nx run backend:serve`, which opens the debug port by default, then debug this configuration.
 
 ## Testing
-WebStorm has superb native support for Jest, and should detect test suites in any `.spec.ts`/`.e2e-spec.ts` files - just use the buttons in the below image.
+All tests use Node's built-in test runner, in files ending `.test.ts`. WebStorm supports it natively, but you need to set up a configuration template first.
 
-![website_–_bitflags spec ts07,06,23,230957](https://github.com/momentum-mod/website/assets/35813309/eff6dd8f-38a7-472c-a647-bb9819b87399)
+### Running and debugging individual tests
+Go to Run > Edit Configurations > Edit configuration templates > Node.js Test Runner, and set:
 
-You can run all the tests in a project using the configurations in the run menu. I've included configurations for the larger projects, and you can add others as needed as below.
+- **Language:** TypeScript
+- **Loader:** ts-node
+- **Node options:** `--test -r ./tools/node-test-bootstrap.cjs`
+- **Working directory:** the repo root
 
-![WS_Tests](https://github.com/momentum-mod/website/assets/35813309/4c6d6ccc-3102-448e-820b-cbd64885cbb7)
+You can then use the run/debug buttons in the gutter of any test file. The bootstrap script works out which project the file is in and sets up the right environment.
 
-Note that running the outermost `jest.config.ts` won't work for backend E2E tests. These need to be run with `--runInBand` to avoid DB conflicts. The Jest maintainers have completely ignored the [PR](https://github.com/jestjs/jest/pull/10912) to support this for several years...
+Existing configurations don't pick up template changes. If a test is still using old settings, delete its configuration and run it from the gutter again.
+
+E2E tests need Valkey and RustFS running: `docker compose up -d --wait valkey rustfs`.
+
+### Running every E2E test
+To run or debug the whole E2E suite in WebStorm, add a Node.js Test Runner configuration with:
+
+- **Language:** TypeScript
+- **Loader:** ts-node
+- **Node options:** `--test-concurrency=1 -r ts-node/register -r tsconfig-paths/register -r reflect-metadata -r ./src/support/e2e-setup.ts`
+- **Working directory:** `<repo root>/apps/backend-e2e`
+- **Environment variables:** `TS_NODE_PROJECT=tsconfig.spec.json;TS_NODE_TRANSPILE_ONLY=true`
+- **Test directory:** `<repo root>/apps/backend-e2e/src/webstorm`
+
+That directory contains a single file that loads all the others, so they share one process and one app. Don't point it at `src`, which starts a new app for every file.
+
+If you don't need the debugger, `npx nx run backend-e2e:e2e` is faster, as it splits the tests between several workers. For other projects, use `npx nx run <project>:test`.
+
+#### "This Environment was initialized without a V8::Inspector"
+Some nonsense whenever you debug a test, can ignore it. It comes from the test runner's parent process, which doesn't run any tests. The debugger still attaches to the process that does. See [nodejs/node#48467](https://github.com/nodejs/node/issues/48467).
 
 ## File Scopes
-Nx adds a ton of config files for Typescript compilation, tests, linting, etc. that usually you don't need to pay any attention to. WebStorm has a helpful "File Scopes" config that allows you to hide them. I use the below setup with these scopes
+Nx adds a ton of config files for Typescript compilation, tests, linting, etc. that usually you don't need to pay any attention to. WebStorm has a helpful "Scopes" setting that allows you to hide them.
+
+Go to Settings > Appearance & Behavior > Scopes, add a local scope called "Source Files", and paste this in as the pattern:
 ```
-!file:*.eslintrc.json&&!file:*jest.config.ts&&!file:*project.json&&!file:*/tsconfig.app.json&&!file:*tsconfig*json&&!file:*webpack.config.js&&!file:*cypress.config.ts&&!file:lint-staged.config.js&&!file:.gitignore&&!file:*package.json&&!file:migrations.json&&!file:docker-compose.yml&&!file:package-lock.json&&!file:.prettierrc&&!file:docker-compose.override.yml&&!file:.prettierignore&&!file:commitlint.config.js&&!file:jest.preset.js&&!file:nx.json&&!file:docker-compose.prod.yml&&!file:docker-compose.test.yml&&!file:.eslintignore&&!file:.editorconfig&&!file[website]:data//*&&!file[website]:.github//*&&!file[website]:.husky//*&&!file[website]:.idea//*&&!file[website]:.vscode//* &&!file:*.eslintrc.js&&!file:.env.test&&!file:apps/frontend/proxy.conf.json
+!file:*eslint.config.mjs&&!file:*project.json&&!file:*package.json&&!file:*tsconfig*json&&!file:*webpack.config.js&&!file:*.nxignore&&!file:package-lock.json&&!file:nx.json&&!file:commitlint.config.js&&!file:lint-staged.config.js&&!file:docker-compose*.yml&&!file:.editorconfig&&!file:.gitignore&&!file:.gitmodules&&!file:.prettierignore&&!file:.prettierrc&&!file:apps/frontend/.postcssrc.json&&!file:apps/frontend/proxy.conf.json&&!file:.angular//*&&!file:.claude//*&&!file:.github//*&&!file:.husky//*&&!file:.idea//*&&!file:.nx//*&&!file:.vscode//*&&!file:data//*
 ```
-![WS_Scopes](https://github.com/momentum-mod/website/assets/35813309/857a9541-bbdd-4d09-83a6-b88dae890074)
+Then choose "Source Files" from the dropdown at the top of the Project tool window. Switch back to "Project" when you need to see everything.
 
 # VS Code
 ## Extensions
-
 `.vscode/extensions.json` contains some extension recommendations.
 
-The "Make Hidden" extensions seems like a pretty good alternative to WS's file scopes for if you want to hide the endless configuration files, here's a some exclusion rules:
-```json
-{
-  "files.exclude": {
-    ".angular": true,
-    ".eslintignore": true,
-    ".eslintrc.json": true,
-    ".git": true,
-    ".github": true,
-    ".gitignore": true,
-    ".husky": true,
-    ".idea": true,
-    ".prettierignore": true,
-    ".prettierrc": true,
-    ".vscode": true,
-    "commitlint.config.js": true,
-    "data": true,
-    "dist": true,
-    "docker-compose.override.yml": true,
-    "docker-compose.prod.yml": true,
-    "docker-compose.test.yml": true,
-    "docker-compose.yml": true,
-    "jest.config.ts": true,
-    "jest.preset.js": true,
-    "lint-staged.config.js": true,
-    "migrations.json": true,
-    "node_modules": true,
-    "nx.json": true,
-    "package-lock.json": true,
-    "package.json": true,
-    "tsconfig.base.json": true,
-    "**/tsconfig.*": true,
-    "**/.eslintrc": true,
-    "**/jest.config.ts": true,
-    "**/project.json": true,
-    "**/package.json": true,
-    "**/webpack.config.js": true
-  }
-}
-```
-
 ## Testing
+Open a test file, select "Debug current test file" in the Run and Debug panel, and press F5. This works for every project's tests. I can't emphasize enough how useful it is to be able to debug tests!
 
-[Jest Runner](https://marketplace.visualstudio.com/items?itemName=firsttris.vscode-jest-runner) seems like the best extension for running individual tests, and sets up debugger correctly. I can't emphasize enough how useful it is to be able to debug tests!
+To run a single test, add `"--test-name-pattern=<test name>"` to that configuration's `runtimeArgs` in `.vscode/launch.json`. Don't commit that change.
 
-![VSC_Tests](https://github.com/momentum-mod/website/assets/35813309/146c05e5-90cc-47bd-949f-032b0e5eb183)
+E2E tests need Valkey and RustFS running: `docker compose up -d --wait valkey rustfs`.
